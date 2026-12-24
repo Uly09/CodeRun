@@ -20,6 +20,9 @@ def search(forward: int, target: int, visited: set[int], path: list[int], length
 
     for next in range(n_top):
         if graph[forward][next] == 1 and next not in visited:
+            if lengths and (len(path) + 1) > min(lengths):
+                continue
+
             visited.add(next)
             path.append(next)
             search(next, target, visited, path, lengths)
