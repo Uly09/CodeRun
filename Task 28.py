@@ -1,10 +1,30 @@
 import sys
 
-N = 6
-seq = [3, 29, 5, 5, 28, 6]
+N = 7
+seq = [1, 4, 2, 3, 10, 5, 6]
 min = -10001
 subseq = []
 
-# попробовать проверять два условия сразу:
-# текущее число последовательности меньше текущего min
-# в последовательности есть числа больше чем текущее число
+for i in range(N):
+    if seq[i] > min and seq[i] < max(seq):
+        min = seq[i]
+        subseq.append(seq[i])
+
+    elif seq[i] == max(seq):
+        tail = []
+
+        for j in range(i + 1, N):
+            if seq[j] > min and seq[j] < max(seq):
+                tail.append(seq[j])
+                min = seq[j]
+
+        if len(subseq) + 1 < len(subseq) + len(tail):
+            subseq = subseq + tail
+            break
+        else:
+            subseq.append(max(seq))
+            break
+
+print(subseq)
+
+# правильный ответ [1, 2, 3, 5, 6]
